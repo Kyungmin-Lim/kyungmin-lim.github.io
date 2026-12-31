@@ -15,6 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
+<script>
+// v15 · a plain reload starts at the top (no hash); hash links (#research, #publications, …) keep their anchor.
+if (!location.hash) {
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8QTSX263BM"></script>
 <script>
@@ -518,6 +525,12 @@ gtag('config', 'G-8QTSX263BM');
 <script>
 (function () {
 'use strict';
+if (!location.hash) {
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+window.addEventListener('load', function () { if (!location.hash) window.scrollTo(0, 0); });
+window.addEventListener('pageshow', function (e) { if (!e.persisted && !location.hash) window.scrollTo(0, 0); });
+}
 var doc = document;
 var root = doc.documentElement;
 var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
