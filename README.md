@@ -1,93 +1,76 @@
-# Kyungmin Lim - Personal Website
+# Kyungmin Lim — Personal Website
 
-A modern, responsive personal website showcasing research projects, publications, and professional information.
+Source of the personal research portfolio for **Kyungmin Lim**, Research Scientist in Image/Video Processing and Multimodal AI (Principal Engineer, Samsung Research).
+
+**Live site:** <https://kyungmin-lim.github.io>
+
+The site is a single self-contained `index.html` (inline CSS and JavaScript, no build step, no framework) served directly by GitHub Pages from `main`.
 
 ## Overview
 
-This is the personal website of Kyungmin Lim, Principal Engineer at Samsung Research. The website features a clean, modern design with smooth animations and full mobile responsiveness.
+- **Hero** — introduction, affiliations, quick links (Google Scholar, GitHub, LinkedIn, email).
+- **Impact bar** — 10+ years of industry & Ph.D. research, CES 2024 Innovation Award, 25 publications, 5 US patents.
+- **Research** — five focus areas with project artwork: Vision-Language Model (VLM) for Desktop AI, Light Field Display, AI-Driven Image Quality Enhancement, VR Motion Sickness Mitigation, and Video Coding Standardization (H.264 → HEVC → VVC).
+- **Career & Education** — career timeline, education, and technical skills.
+- **Awards** — CES 2024 Innovation Award, Samsung Research awards, BK21 scholarship.
+- **Publications & Patents** — filterable archive: Journal Articles (7), International Conferences (10), Domestic Conferences (8), US Patents (5), with live citation and h-index readout from Google Scholar.
+- **Contact** — email (copy-to-clipboard) and social links.
 
-## Features
+Design: responsive, accessible (skip link, keyboard-navigable filters, reduced-motion support), light editorial theme with Newsreader / Inter / JetBrains Mono, scrollytelling chapter index.
 
-- **Responsive Design**: Fully optimized for desktop, tablet, and mobile devices
-- **Modern UI/UX**: Clean interface with gradient effects and smooth transitions
-- **PWA Support**: Progressive Web App with manifest.json for mobile installation
-- **Social Integration**: Links to GitHub, Google Scholar, and LinkedIn
-- **Project Showcase**: Visual presentation of research projects with images
-- **Publications & Awards**: Comprehensive list of academic achievements
+## Repository structure
 
-## Sections
-
-1. **Home**: Hero section with introduction and social links
-2. **About**: Career, education, and technical skills
-3. **Projects**: Research projects with visual cards
-   - Vision-Language Model (VLM) for Desktop AI
-   - Light Field Display Research
-   - AI for Image Quality Enhancement
-   - VR Motion Sickness Mitigation
-   - Video Coding Standardization (VVC)
-4. **Publications**: Research papers, awards, and US patents
-5. **Contact**: Email contact information
-
-## Technologies Used
-
-- **HTML5**: Semantic markup
-- **CSS3**: Modern styling with CSS variables, flexbox, and grid
-- **JavaScript**: Smooth scrolling, mobile menu, and interactive features
-- **Font Awesome**: Icon library for social media icons
-- **Academicons**: Academic icon library for Google Scholar
-
-## File Structure
-
-```
-homepage/
-├── index.html          # Main HTML file
-├── styles.css          # Stylesheet
-├── script.js           # JavaScript functionality
-├── manifest.json       # PWA manifest
-├── browserconfig.xml   # Windows tile configuration
-├── images/             # Image assets
-│   ├── KMLim_Logo.png
-│   ├── 20230724_110620.jpg
-│   ├── Desktop AI.png
-│   ├── LFD.png
-│   ├── SR_network.png
-│   ├── VR.png
-│   └── Video Coding.png
-└── README.md           # This file
+```text
+kyungmin-lim.github.io/
+├── index.html                  # v2 portfolio site (single file: HTML + inline CSS/JS)
+├── .nojekyll                   # serve files as-is (skip Jekyll processing)
+├── assets/                     # project artwork used by index.html
+│   ├── 01-vlm-desktop-ai.png
+│   ├── 02-light-field-display.jpg
+│   ├── 03-image-quality-enhancement.png
+│   ├── 04-vr-motion-sickness.png
+│   └── 05-video-coding-standard.png
+├── data/
+│   └── scholar.json            # cached Google Scholar metrics read by the page
+├── scripts/
+│   └── update_scholar.py       # weekly Scholar fetcher (Python stdlib only)
+├── .github/workflows/
+│   └── update-scholar.yml      # scheduled GitHub Action that runs the fetcher
+├── archive/
+│   └── v1-2025/                # complete legacy v1 site (2025), untouched
+└── README.md
 ```
 
-## Setup
+## Google Scholar sync
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Kyungmin-Lim/kyungmin-lim.github.io.git
-   ```
+Citation counts and the h-index shown on the page are refreshed weekly without touching `index.html`:
 
-2. Open `index.html` in a web browser or serve using a local server:
-   ```bash
-   # Using Python
-   python -m http.server 8000
-   
-   # Using Node.js
-   npx serve
-   ```
+1. `.github/workflows/update-scholar.yml` runs `python3 scripts/update_scholar.py` every **Monday 03:00 UTC (12:00 KST)**, and can also be started by hand via **Actions → Update Google Scholar metrics → Run workflow**.
+2. The script fetches the public Google Scholar profile, writes `data/scholar.json` only when a metric actually changes (atomically, updating the `updated` date), and the workflow commits it as `github-actions[bot]` only if the file changed.
+3. `index.html` reads `data/scholar.json` at load time (progressive enhancement) and displays citations rounded down to the nearest 50 (`351 → 350+`) together with the h-index. If the fetch fails or the page is opened offline / from `file://`, the embedded defaults (`350+ citations · h-index 6`) stay in place.
 
-3. Access the website at `http://localhost:8000`
+**Graceful fallback:** Google occasionally answers GitHub Actions runners with HTTP 429/403 or a robot-check page, and the profile HTML can change. In those cases the script exits `0` and leaves the existing `data/scholar.json` untouched (metrics are also never allowed to decrease), so the site always keeps the last known-good values and the workflow does not fail.
 
-## Deployment
+## Analytics
 
-The website is deployed using GitHub Pages and accessible at:
-**https://kyungmin-lim.github.io**
+Google Analytics 4 (`G-8QTSX263BM`) is loaded via `gtag.js` at the end of `index.html`.
 
-## Browser Support
+## Rollback
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
+The legacy site is preserved two ways: the annotated git tag **`v1-legacy`** (commit `6c15fe20a4166de51e97accd684b4af9d82bbc46`) and a full copy under **`archive/v1-2025/`**, which is also browsable at <https://kyungmin-lim.github.io/archive/v1-2025/>.
+
+- **Restore the legacy site instantly (one command, rewrites `main`):**
+
+  ```sh
+  git push --force origin 6c15fe20a4166de51e97accd684b4af9d82bbc46:refs/heads/main
+  ```
+
+- **Or undo the v2 launch commit without rewriting history:**
+
+  ```sh
+  git revert --no-edit <v2-launch-commit-sha> && git push origin main
+  ```
 
 ## License
 
-© 2025 Kyungmin Lim. All rights reserved.
-
+© 2027 Kyungmin Lim. All rights reserved.
