@@ -23,6 +23,10 @@ Design: responsive, accessible (skip link, keyboard-navigable filters, reduced-m
 ```text
 kyungmin-lim.github.io/
 ├── index.html                  # v2 portfolio site (single file: HTML + inline CSS/JS)
+├── favicon.ico                 # 16/32/48 multi-size icon
+├── favicon-16x16.png … favicon-512x512.png  # PNG icons at 16, 32, 48, 96, 192, 512 px
+├── apple-touch-icon.png        # 180×180 iOS home-screen icon (plus apple-touch-icon-precomposed.png)
+├── site.webmanifest            # web app manifest (192/512 icons, theme #132238)
 ├── .nojekyll                   # serve files as-is (skip Jekyll processing)
 ├── assets/                     # project artwork used by index.html
 │   ├── 01-vlm-desktop-ai.png

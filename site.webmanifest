@@ -1,0 +1,22 @@
+{
+  "name": "Kyungmin Lim — Research Scientist, Samsung Research",
+  "short_name": "Kyungmin Lim",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#132238",
+  "theme_color": "#132238",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
