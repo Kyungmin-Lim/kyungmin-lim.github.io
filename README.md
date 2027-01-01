@@ -59,6 +59,8 @@ Google Analytics 4 (`G-8QTSX263BM`) is loaded via `gtag.js` at the end of `index
 
 The legacy site is preserved two ways: the annotated git tag **`v1-legacy`** (commit `6c15fe20a4166de51e97accd684b4af9d82bbc46`) and a full copy under **`archive/v1-2025/`**, which is also browsable at <https://kyungmin-lim.github.io/archive/v1-2025/>.
 
+The legacy red **KM/Lim** favicon (v1's `images/KMLim_Logo.png`) is also saved standalone as `archive/v1-2025/favicon-v1-legacy.png` (byte-identical copy).
+
 - **Restore the legacy site instantly (one command, rewrites `main`):**
 
   ```sh
